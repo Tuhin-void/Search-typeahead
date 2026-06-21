@@ -1,0 +1,107 @@
+/* Reset + body. Component CSS relies on these defaults. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(
+      900px 600px at 90% -10%,
+      rgba(129, 140, 248, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 600px at -10% 110%,
+      rgba(52, 211, 153, 0.05),
+      transparent 60%
+    ),
+    var(--surface-0);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--indigo);
+}
+
+::selection {
+  background: var(--indigo-soft);
+  color: var(--text-strong);
+}
+
+/* Visible accent ring for keyboard users. Components opt out by setting
+   `outline: none` only when they paint their own ring. */
+:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+/* Respect motion preferences. We disable (not slow) animations so the layout
+   does not drift for users with motion sensitivity. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar — keeps the page feeling consistent with the dark theme.
+   Falls back gracefully on Firefox and other browsers that ignore these. */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--surface-0);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
